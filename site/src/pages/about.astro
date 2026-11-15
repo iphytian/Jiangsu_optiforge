@@ -19,7 +19,7 @@ const units = [
     en: 'Nanjing Institute of Astronomical Optics & Technology, CAS',
     roleZh: '牵头单位',
     roleEn: 'Lead institution',
-    logo: '/logos/niaot.jpg',
+    logo: '/logos/niaot.png',
   },
   {
     zh: '中国科学院工业人工智能研究所',
@@ -171,7 +171,7 @@ const applications = [
         {units.map(unit => (
           <div class="bg-white border border-gray-100 rounded-2xl p-6 h-full flex flex-col">
             <div class="h-16 flex items-center mb-5">
-              <img src={withBase(unit.logo)} alt={unit.zh} class="max-h-12 max-w-[180px] w-auto object-contain" />
+              <img src={withBase(unit.logo)} alt={unit.zh} class="max-h-12 max-w-[240px] w-auto object-contain" />
             </div>
             <p class="text-[10px] tracking-[0.16em] text-gray-400 mb-3">
               <span data-lang="zh">{unit.roleZh}</span>
@@ -184,10 +184,6 @@ const applications = [
           </div>
         ))}
       </div>
-      <p class="mt-6 text-xs leading-6 text-gray-400">
-        <span data-lang="zh">单位标识来自各单位官网，仅用于本项目合作展示。</span>
-        <span data-lang="en">Institutional logos are sourced from the respective official websites and used only for project collaboration display.</span>
-      </p>
     </section>
   </div>
 </Layout>
