@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import { EN } from '../i18n/content';
+import { withBase } from '../utils/url';
 
 const researchAreas = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
 const enResearch = EN.research as Record<string, { title: string; description: string }>;
@@ -18,25 +19,28 @@ const units = [
     en: 'Nanjing Institute of Astronomical Optics & Technology, CAS',
     roleZh: '牵头单位',
     roleEn: 'Lead institution',
+    logo: '/logos/niaot.jpg',
   },
   {
     zh: '中国科学院工业人工智能研究所',
     en: 'Institute of Industrial Artificial Intelligence, CAS',
     roleZh: '合作单位',
     roleEn: 'Partner',
+    logo: '/logos/iaii.png',
   },
   {
     zh: '中科院南京耐尔思光电仪器有限公司',
     en: 'Nanjing Nair Optoelectronic Instruments Co., Ltd.',
     roleZh: '合作单位',
     roleEn: 'Partner',
+    logo: '/logos/nair.png',
   },
 ];
 const applications = [
-  { zh: '大型望远镜主镜', en: 'Large telescope primary mirrors' },
   { zh: '航天遥感成像', en: 'Spaceborne remote sensing' },
-  { zh: '高能激光装备', en: 'High-energy laser systems' },
   { zh: '深空探测与空间光学', en: 'Deep-space exploration and space optics' },
+  { zh: '高能激光装备', en: 'High-energy laser systems' },
+  { zh: '大型望远镜主镜', en: 'Large telescope primary mirrors' },
 ];
 ---
 
@@ -52,6 +56,11 @@ const applications = [
         <span data-lang="zh">面向航天遥感、深空探测、高能激光与大型望远镜应用，以多智能体协同推动大口径光学镜面制造与检测的智能化。</span>
         <span data-lang="en">Applying multi-agent coordination to the intelligent manufacturing and inspection of large optical mirrors for spaceborne remote sensing, deep-space exploration, high-energy lasers and large telescopes.</span>
       </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-x-8 gap-y-2 text-xs text-gray-500">
+        <span><span class="text-gray-400" data-lang="zh">计划类别</span><span class="text-gray-400" data-lang="en">Programme</span> <span data-lang="zh">江苏省前沿技术研发项目</span><span data-lang="en">Jiangsu Frontier Technology R&D Project</span></span>
+        <span><span class="text-gray-400" data-lang="zh">立项年度</span><span class="text-gray-400" data-lang="en">Approved</span> <span data-lang="zh">2026 年</span><span data-lang="en">2026</span></span>
+        <span><span class="text-gray-400" data-lang="zh">执行期</span><span class="text-gray-400" data-lang="en">Duration</span> <span>2026.07—2029.06</span></span>
+      </div>
     </header>
 
     <div class="grid grid-cols-2 md:grid-cols-4 border-y border-gray-100 divide-x divide-gray-100 mb-20">
@@ -66,15 +75,15 @@ const applications = [
       ))}
     </div>
 
-    <section class="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 mb-24">
-      <div>
+    <section class="mb-24">
+      <div class="max-w-4xl">
         <p class="text-[11px] font-medium tracking-[0.22em] text-gold mb-4">BACKGROUND</p>
-        <h2 class="text-3xl font-bold text-gray-900">
-          <span data-lang="zh">从经验驱动，<br />到多智能体协同。</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
+          <span data-lang="zh">从经验驱动，到多智能体协同。</span>
           <span data-lang="en">From experience to multi-agent coordination.</span>
         </h2>
       </div>
-      <div class="space-y-5 text-gray-600 leading-8">
+      <div class="grid md:grid-cols-2 gap-8 md:gap-12 mt-8 pt-8 border-t border-gray-100 text-gray-600 leading-8">
         <p>
           <span data-lang="zh">大口径光学镜面是大型望远镜、航天遥感、高能激光与深空探测装备的核心元件。其制造跨越铣磨、研磨、抛光与多模态检测，长期依赖专家经验，检测与加工之间反馈滞后，多工序协同困难。</span>
           <span data-lang="en">Large optical mirrors are core components of large telescopes, spaceborne remote sensing, high-energy lasers and deep-space exploration systems. Their fabrication spans milling, grinding, polishing and multi-modal inspection, and has long depended on expert experience, with delayed feedback between inspection and fabrication and difficult coordination across processes.</span>
@@ -87,18 +96,12 @@ const applications = [
     </section>
 
     <section id="research" class="mb-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
-        <div>
-          <p class="text-[11px] font-medium tracking-[0.22em] text-gold mb-4">RESEARCH</p>
-          <h2 class="text-3xl font-bold text-gray-900">
-            <span data-lang="zh">五项研究方向</span>
-            <span data-lang="en">Five research directions</span>
-          </h2>
-        </div>
-        <p class="max-w-xl text-gray-600 text-sm leading-7 md:text-right">
-          <span data-lang="zh">五个方向共同构成“检测—策略—执行—决策”闭环，并在真实镜面与真实机床上完成系统集成。</span>
-          <span data-lang="en">Together the five directions form an inspection–strategy–execution–decision loop, integrated and verified on real mirrors and real machine tools.</span>
-        </p>
+      <div class="mb-10 pb-6 border-b border-gray-100">
+        <p class="text-[11px] font-medium tracking-[0.22em] text-gold mb-4">RESEARCH</p>
+        <h2 class="text-3xl font-bold text-gray-900">
+          <span data-lang="zh">五项研究方向</span>
+          <span data-lang="en">Five research directions</span>
+        </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -137,20 +140,23 @@ const applications = [
       </div>
     </section>
 
-    <section class="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 border-t border-gray-100 pt-12 mb-20">
-      <div>
+    <section class="border-t border-gray-100 pt-12 mb-20">
+      <div class="mb-8">
         <p class="text-[11px] font-medium tracking-[0.22em] text-gold mb-4">APPLICATIONS</p>
         <h2 class="text-3xl font-bold text-gray-900">
           <span data-lang="zh">面向国家需求</span>
           <span data-lang="en">Serving national needs</span>
         </h2>
       </div>
-      <div class="flex flex-wrap gap-3 content-start">
-        {applications.map(item => (
-          <span class="px-4 py-2 rounded-full border border-gray-200 text-sm text-gray-700 bg-gray-50">
-            <span data-lang="zh">{item.zh}</span>
-            <span data-lang="en">{item.en}</span>
-          </span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {applications.map((item, index) => (
+          <div class="min-h-[120px] rounded-xl border border-gray-200 bg-gray-50 p-5 flex flex-col justify-between">
+            <span class="text-[10px] font-medium tracking-[0.18em] text-gold">{String(index + 1).padStart(2, '0')}</span>
+            <p class="mt-5 text-base font-medium text-gray-900 leading-6">
+              <span data-lang="zh">{item.zh}</span>
+              <span data-lang="en">{item.en}</span>
+            </p>
+          </div>
         ))}
       </div>
     </section>
@@ -161,9 +167,12 @@ const applications = [
         <span data-lang="zh">联合承担</span>
         <span data-lang="en">Project team</span>
       </h2>
-      <div class="grid md:grid-cols-3 gap-8">
+      <div class="grid md:grid-cols-3 gap-6">
         {units.map(unit => (
-          <div class="border-t border-gray-200 pt-5">
+          <div class="bg-white border border-gray-100 rounded-2xl p-6 h-full flex flex-col">
+            <div class="h-16 flex items-center mb-5">
+              <img src={withBase(unit.logo)} alt={unit.zh} class="max-h-12 max-w-[180px] w-auto object-contain" />
+            </div>
             <p class="text-[10px] tracking-[0.16em] text-gray-400 mb-3">
               <span data-lang="zh">{unit.roleZh}</span>
               <span data-lang="en">{unit.roleEn}</span>
@@ -175,6 +184,10 @@ const applications = [
           </div>
         ))}
       </div>
+      <p class="mt-6 text-xs leading-6 text-gray-400">
+        <span data-lang="zh">单位标识来自各单位官网，仅用于本项目合作展示。</span>
+        <span data-lang="en">Institutional logos are sourced from the respective official websites and used only for project collaboration display.</span>
+      </p>
     </section>
   </div>
 </Layout>
