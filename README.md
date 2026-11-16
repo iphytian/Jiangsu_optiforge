@@ -54,7 +54,7 @@
 <!-- LATEST_NOTICES:START -->
 - **2026-11-11** · [项目公开信息仓库上线](docs/notices/2026-11-11-public-repository.md)
 - **2026-11-05** · [G1 总体方案评审调整至 2027 年 2 月](docs/notices/2026-11-05-g1-review.md)
-- **2026-10-21** · [项目启动会暨 2026 年第一次工作会议召开](docs/notices/2026-10-21-kickoff.md)
+- **2026-10-21** · [项目动员会暨 2026 年第一次工作会议召开](docs/notices/2026-10-21-kickoff.md)
 <!-- LATEST_NOTICES:END -->
 
 全部通知见 [docs/notices.md](docs/notices.md)。

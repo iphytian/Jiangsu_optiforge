@@ -117,16 +117,16 @@ export const EN = {
       body: '<p>The execution period runs from July 2026 to June 2029. The project is led by the Nanjing Institute of Astronomical Optics &amp; Technology, CAS, with the Institute of Industrial Artificial Intelligence, CAS, and Nanjing Nair Optoelectronic Instruments Co., Ltd.</p>',
     },
     '2026-10-kickoff': {
-      title: 'Project kick-off and first working meeting',
+      title: 'Project mobilisation meeting and first working meeting of 2026',
       description:
-        'The meeting covered execution rules, indicator breakdown, task allocation, data acquisition and verification sites.',
-      body: '<p>The project follows an execution framework based on the task book, a three-tier plan and five management mechanisms. Overall scheme and interface definition were identified as immediate priorities.</p>',
+        'The project approval, management requirements, indicator breakdown, task allocation and next steps were discussed.',
+      body: '<p>On 21 October 2026, the project mobilisation meeting and the first working meeting of 2026 were held at the Nanjing Institute of Astronomical Optics &amp; Technology, CAS. Project members from the three participating institutions attended. The meeting reported the project approval and overall arrangements, and discussed management requirements, indicator breakdown, task allocation, data and knowledge management, and next steps. Task allocations and near-term milestones were confirmed, and the project implementation plan, overall scheme and interface definitions were identified as the next priorities.</p>',
     },
     '2026-11-repository': {
       title: 'Public information repository launched',
       description:
-        'Public notices, key milestones and research information are now published in a single repository.',
-      body: '<p>The repository publishes public notices and key milestones. Internal materials, personal contact details and non-public identifiers are excluded.</p>',
+        'Repository address and public scope: notices, key milestones, research information and website source.',
+      body: '<p>The public repository is now online: <a href="https://github.com/iphytian/Jiangsu_optiforge" target="_blank" rel="noreferrer">GitHub repository</a>. It publishes public notices, six key milestones, research information and public activities, and hosts the project website source. It does not publish personal contact details, internal materials, project identifiers or non-public information. Public notices and corrections can be submitted via Issues.</p>',
     },
   },
   news: {
