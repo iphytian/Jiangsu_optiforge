@@ -67,7 +67,7 @@ const enNews = EN.news as Record<string, { title: string; summary: string }>;
       {news.map(item => (
         <div class="relative">
           <span class="absolute -left-[37px] top-1.5 w-4 h-4 rounded-full bg-blue-100 border-2 border-white ring-1 ring-blue-600"></span>
-          <time class="block text-sm text-gray-500 mb-2">{item.data.date.toISOString().split('T')[0]}</time>
+          <time class="block text-sm text-gray-500 mb-2">{item.data.date.toISOString().split('T')[0]}<span data-lang="zh">（预计）</span><span data-lang="en"> (planned)</span></time>
           <h3 class="text-xl font-bold text-gray-900 mb-2">
             <span data-lang="zh">{item.data.title}</span>
             <span data-lang="en">{enNews[item.id.replace(/\.[^/.]+$/, '')]?.title}</span>
